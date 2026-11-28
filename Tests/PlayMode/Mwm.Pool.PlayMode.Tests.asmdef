@@ -1,0 +1,7 @@
+{
+  "name": "Mwm.Pool.PlayMode.Tests",
+  "rootNamespace": "Mwm.Pool.Tests",
+  "references": ["Mwm.Pool"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

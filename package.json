@@ -1,0 +1,19 @@
+{
+  "name": "com.mwm.pool",
+  "version": "0.1.0",
+  "displayName": "MWM Prefab Pool",
+  "description": "Rent and reuse Unity prefabs with explicit scene or game ownership.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.physics": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Tick Scheduler Returns",
+      "description": "Schedule cancellable prefab returns with MWM Tick Scheduler.",
+      "path": "Samples~/TickSchedulerReturns"
+    }
+  ]
+}
