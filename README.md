@@ -40,7 +40,7 @@ Call `rental.ReturnAfter(lifetimeSeconds, returnScheduler)` after activation. Th
 
 Install `com.mwm.tick` 0.3.0 and import **Tick Scheduler Returns** to use GameTick or a scene-local scheduler. The game can also implement `IPoolReturnScheduler` using its own main-thread scheduling. [Tick Scheduler Returns sample](Samples~/TickSchedulerReturns/README.md)
 
-## Adopt in Deckfleet or Porrang
+## Adopt in a Unity project
 
 1. Replace `GenericPoolManager.Instance.Get(prefab)` with `scenePool.Rent(prefab)` for UI and effects. Replace `Get(prefab, false)` with a rent from the game pool for audio. Keep existing positioning, parenting, and activation logic.
 2. Pass the rental to audio completion coroutines, UI dismissal logic, and particle completion callbacks. Replace `Return(gameObject)` with `rental.Return()`. Move any prefab-specific reset logic to `Mwm.Pool.IPoolable`.
