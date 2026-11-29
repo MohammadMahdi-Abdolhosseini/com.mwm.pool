@@ -8,6 +8,8 @@ namespace Mwm.Pool.Samples
         private const double MillisecondsPerSecond = 1000d;
         private readonly TickScheduler _scheduler;
 
+        public TickReturnScheduler() { }
+
         public TickReturnScheduler(TickScheduler scheduler)
         {
             _scheduler = scheduler ?? throw new ArgumentNullException(nameof(scheduler));
@@ -16,7 +18,12 @@ namespace Mwm.Pool.Samples
         public IDisposable Schedule(float delaySeconds, Action callback)
         {
             var registration = new ReturnRegistration(_scheduler, callback);
-            _scheduler.Register(registration, delaySeconds * MillisecondsPerSecond, stagger: false);
+            var intervalMilliseconds = delaySeconds * MillisecondsPerSecond;
+            if (_scheduler != null)
+                _scheduler.Register(registration, intervalMilliseconds, stagger: false);
+            else
+                GameTick.Register(registration, intervalMilliseconds, stagger: false,
+                    priority: intervalMilliseconds > 0 ? TickPriority.Deferrable : TickPriority.Critical);
             return registration;
         }
 
@@ -46,7 +53,10 @@ namespace Mwm.Pool.Samples
                     return;
 
                 _callback = null;
-                _scheduler.Unregister(this);
+                if (_scheduler != null)
+                    _scheduler.Unregister(this);
+                else
+                    GameTick.Unregister(this);
             }
         }
     }

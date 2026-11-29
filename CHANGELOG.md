@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1]
+
+- Update the optional timed-return sample for Tick 0.3.0 and support both GameTick and injected schedulers.
+
 ## [0.1.0]
 
 - Added scene and game ownership for prefab rent, return, prewarm, reset, and teardown.

@@ -38,7 +38,7 @@ Use the pool and its scheduler on the Unity main thread. `OnReturn` can run for 
 
 Call `rental.ReturnAfter(lifetimeSeconds, returnScheduler)` after activation. The pool accepts one pending timer per rental and cancels it on manual return, reset, or disposal.
 
-Install `com.mwm.tick` 0.1.2 and import **Tick Scheduler Returns** to use an existing Tick Scheduler. The game can also implement `IPoolReturnScheduler` using its own main-thread scheduling. [Tick Scheduler Returns sample](Samples~/TickSchedulerReturns/README.md)
+Install `com.mwm.tick` 0.3.0 and import **Tick Scheduler Returns** to use GameTick or a scene-local scheduler. The game can also implement `IPoolReturnScheduler` using its own main-thread scheduling. [Tick Scheduler Returns sample](Samples~/TickSchedulerReturns/README.md)
 
 ## Adopt in Deckfleet or Porrang
 

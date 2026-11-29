@@ -1,5 +1,5 @@
 {
   "name": "Mwm.Pool.TickSample",
   "rootNamespace": "Mwm.Pool.Samples",
-  "references": ["Mwm.Pool", "Mwm.Tick"]
+  "references": ["Mwm.Pool", "Mwm.Tick", "Mwm.Tick.Unity"]
 }
