@@ -50,3 +50,9 @@ Install `com.mwm.tick` 0.3.0 and import **Tick Scheduler Returns** to use GameTi
 ## Verification
 
 On Windows, ten pool Play Mode tests and three imported sample integration tests passed in Unity 6000.4.11f1. The runtime and sample also compiled against Unity 6000.0.25f1 assemblies. Player builds remain unverified.
+
+## Adoption guide
+
+Capture the `PrefabRental` for each activation in completion callbacks. This keeps late callbacks from returning a newer activation of the same instance.
+
+See the [package skill](.agents/skills/mwm-pool/SKILL.md) for implementation, migration, and verification guidance.

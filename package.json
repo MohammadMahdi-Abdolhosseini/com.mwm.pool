@@ -1,6 +1,6 @@
 {
   "name": "com.mwm.pool",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "displayName": "MWM Prefab Pool",
   "description": "Rent and reuse Unity prefabs with explicit scene or game ownership.",
   "unity": "6000.0",
