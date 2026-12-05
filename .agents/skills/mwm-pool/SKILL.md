@@ -1,24 +1,25 @@
 ---
 name: mwm-pool
-description: Use when using com.mwm.pool for Unity prefab reuse, scene or persistent ownership, or timed returns.
+description: Use when reusing Unity prefabs with scene or persistent ownership, reset hooks, or timed returns.
 ---
 
-# MWM pool
+# MWM Prefab Pool
 
-## Implementations
+## How to use
 
-Inject `ScopedPrefabPool.Pool`, rent the prefab, configure the instance while inactive, then activate it. Keep the `PrefabRental` and return by handle. Use `ReturnAfter` with the Tick sample or the game's scheduler.
+Add `ScopedPrefabPool` to a scene owner and inject its `Pool` into consumers. For objects that survive a Single-mode load, use a root the game explicitly preserves with `DontDestroyOnLoad`. A game with its own lifetime can construct `PrefabPool` and dispose it at teardown.
+
+## Implementation
+
+- Call `Rent(prefab)`, parent and configure the inactive instance, then activate it. Keep the `PrefabRental` and call `Return()` when playback, animation, or dismissal finishes.
+- Put custom reset logic on a root `IPoolable` component. Use `Prewarm` for known busy prefabs and `ReturnAfter` with an `IPoolReturnScheduler` when an effect has a fixed lifetime. The optional **Tick Scheduler Returns** sample supplies one integration.
 
 ## Best practices
 
-Map each legacy `GenericPoolManager` use to scene or persistent ownership. Preserve callback behavior when replacing `AutoReturnToPool`. Use owner-wide reset only when the caller intends to clear the entire scope.
+Capture the exact rental in late callbacks so returning an old activation cannot affect a new one. Use the main thread and choose one return path for each activation. A persistent pool's rental must also be parented under a persistent object if it needs to survive scene unload. `Reset` invalidates all rentals and permits new rents. `Dispose` permanently closes the pool.
 
-## Verify the integration
+## Verify
 
-Run pool Play Mode tests and confirm a late callback cannot return a newer rental.
+Exercise manual and timed return, reuse after a late callback, owner destruction, and scene change while an effect is active.
 
-## Use cases
-
-Reuse short-lived effects with timed returns. Scope rented objects to a scene and reclaim them when it unloads.
-
-For complete setup and dependency details, read README.md and package.json from the installed package or its matching Git tag. Check the project manifest and lockfile for the revision actually in use.
+For exact dependencies and supported versions, check the installed package's README and package.json and match them to the project's manifest and lockfile.
